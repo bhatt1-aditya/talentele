@@ -150,7 +150,10 @@ export function QuickEnquiryCard({
         <div className="enquiry-success-icon-wrap">
           <CheckCircle width={52} height={52} className="enquiry-success-icon" />
         </div>
-        <span className="form-badge">ENQUIRY RECEIVED</span>
+        <span className="form-badge">
+          <span className="form-badge-dot" aria-hidden="true" />
+          ENQUIRY RECEIVED
+        </span>
         <h2>Thank You{state.name ? `, ${state.name}` : ""}!</h2>
         <p className="enquiry-success-msg">
           We have received your request for{" "}
@@ -173,13 +176,13 @@ export function QuickEnquiryCard({
 
         <div className="form-trust">
           <span>
-            <Check width={13} height={13} /> 100% Free
+            <Check width={13} height={13} className="trust-check-icon" /> 100% Free
           </span>
           <span>
-            <Check width={13} height={13} /> No Spam
+            <Check width={13} height={13} className="trust-check-icon" /> No Spam
           </span>
           <span>
-            <Check width={13} height={13} /> Expert Guidance
+            <Check width={13} height={13} className="trust-check-icon" /> Expert Guidance
           </span>
         </div>
       </div>
@@ -208,77 +211,80 @@ export function QuickEnquiryCard({
         defaultValue=""
       />
 
-      <span className="form-badge">
-        <Sparkles width={13} height={13} /> {badgeText}
-      </span>
+      {/* <span className="form-badge">
+        <span className="form-badge-dot" aria-hidden="true" />
+        {badgeText}
+      </span> */}
       <h2>{title}</h2>
-      <p>{subtitle}</p>
+      <p className="enquiry-subtitle">{subtitle}</p>
 
-      <label>
-        Full Name
-        <input
-          name="name"
-          type="text"
-          placeholder="Enter your full name"
-          required
-          autoComplete="name"
-        />
-      </label>
+      <div className="enquiry-fields-stack">
+        <label className="form-field-group">
+          <span className="field-label-text">Full Name</span>
+          <input
+            name="name"
+            type="text"
+            placeholder="Enter your full name"
+            required
+            autoComplete="name"
+          />
+        </label>
 
-      <label>
-        Email Address
-        <input
-          name="email"
-          type="email"
-          placeholder="you@example.com"
-          required
-          autoComplete="email"
-        />
-      </label>
+        <label className="form-field-group">
+          <span className="field-label-text">Email Address</span>
+          <input
+            name="email"
+            type="email"
+            placeholder="you@example.com"
+            required
+            autoComplete="email"
+          />
+        </label>
 
-      <label>
-        Mobile Number
-        <input
-          name="phone"
-          type="tel"
-          placeholder="Enter 10-digit mobile number"
-          pattern="[0-9 +()-]{8,18}"
-          required
-          autoComplete="tel"
-        />
-      </label>
+        <label className="form-field-group">
+          <span className="field-label-text">Mobile Number</span>
+          <input
+            name="phone"
+            type="tel"
+            placeholder="Enter 10-digit mobile number"
+            pattern="[0-9 +()-]{8,18}"
+            required
+            autoComplete="tel"
+          />
+        </label>
 
-      <label>
-        Course of Interest
-        <span className="select-wrap">
-          <select name="course" defaultValue={selectedValue} required>
-            {courseOptions.map((opt) => (
-              <option key={`${opt.label}-${opt.value}`} value={opt.value}>
-                {opt.label}
-              </option>
-            ))}
-          </select>
-          <ChevronDown width={17} height={17} />
-        </span>
-      </label>
+        <label className="form-field-group">
+          <span className="field-label-text">Course of Interest</span>
+          <span className="select-wrap">
+            <select name="course" defaultValue={selectedValue} required>
+              {courseOptions.map((opt) => (
+                <option key={`${opt.label}-${opt.value}`} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+            <ChevronDown width={16} height={16} />
+          </span>
+        </label>
 
-      <label>
-        Select Preferred Batch
-        <span className="select-wrap">
-          <select name="batch" defaultValue={batchOptions[0] || "weekday"} required>
-            {batchOptions.map((batchName) => (
-              <option key={batchName} value={batchName}>
-                {batchName}
-              </option>
-            ))}
-          </select>
-          <ChevronDown width={17} height={17} />
-        </span>
-      </label>
+        <label className="form-field-group">
+          <span className="field-label-text">Preferred Batch</span>
+          <span className="select-wrap">
+            <select name="batch" defaultValue={batchOptions[0] || "weekday"} required>
+              {batchOptions.map((batchName) => (
+                <option key={batchName} value={batchName}>
+                  {batchName}
+                </option>
+              ))}
+            </select>
+            <ChevronDown width={16} height={16} />
+          </span>
+        </label>
+      </div>
 
-      <button className="btn-primary form-submit" type="submit" disabled={pending}>
-        {pending ? "Sending..." : "Get Free Counselling "}
-        <ArrowRight width={18} height={18} />
+      <button className="enquiry-submit-btn" type="submit" disabled={pending}>
+        <span>{pending ? "Sending..." : "Get Free Counselling"}</span>
+        <ArrowRight width={17} height={17} />
       </button>
 
       {state.status === "invalid" && (
@@ -296,7 +302,7 @@ export function QuickEnquiryCard({
       <div className="form-trust">
         {["Free Counselling", "No Spam", "Expert Guidance"].map((badge) => (
           <span key={badge}>
-            <Check width={13} height={13} /> {badge}
+            <Check width={13} height={13} className="trust-check-icon" /> {badge}
           </span>
         ))}
       </div>
