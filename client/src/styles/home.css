@@ -818,6 +818,185 @@ textarea {
   border-bottom: 1px solid rgba(226, 232, 240, 0.8);
 }
 
+/* Full-Bleed Hall of Excellence Hero Design (Text, Form & Course Cards Over Image) */
+.hero-fullbleed-section {
+  background: #0a1222;
+  padding-block: 30px 32px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hero-bg-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-bg-img {
+  object-fit: cover;
+  object-position: center 50%;
+  transform: scale(1.14);
+  opacity: 0.95;
+}
+
+.hero-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(10, 18, 34, 0.93) 0%,
+      rgba(10, 18, 34, 0.88) 42%,
+      rgba(10, 18, 34, 0.42) 58%,
+      rgba(10, 18, 34, 0.14) 76%,
+      rgba(10, 18, 34, 0.25) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(10, 18, 34, 0.25) 0%,
+      transparent 20%,
+      transparent 74%,
+      rgba(10, 18, 34, 0.72) 100%
+    );
+}
+
+.hero-fullbleed-section .hero-fullbleed-shell {
+  position: relative;
+  z-index: 2;
+  gap: 24px;
+}
+
+.hero-fullbleed-section .hero-right-column {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.hero-fullbleed-grid {
+  align-items: center;
+  gap: clamp(28px, 4vw, 56px);
+}
+
+.hero-left-editorial {
+  max-width: 580px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding-block: 10px;
+}
+
+.hero-editorial-kicker {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+  margin: 0 0 12px;
+}
+
+.hero-fullbleed-section .hero-title-light {
+  color: #ffffff;
+  font-size: clamp(32px, 3.4vw, 48px);
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  margin: 0 0 12px;
+  max-width: 580px;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+}
+
+.hero-fullbleed-section .hero-highlight-accent {
+  color: #ff4764;
+  font-weight: 900;
+}
+
+.hero-fullbleed-section .hero-break-light {
+  color: #f1f5f9;
+  font-size: clamp(18px, 1.65vw, 24px);
+  font-weight: 700;
+  margin-top: 8px;
+  line-height: 1.24;
+}
+
+.hero-fullbleed-section .hero-desc-light {
+  color: rgba(241, 245, 249, 0.9);
+  font-size: 14.5px;
+  line-height: 1.55;
+  margin: 0 0 22px;
+  max-width: 480px;
+}
+
+.hero-cta-left-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.hero-cta-group-left {
+  justify-content: flex-start;
+  gap: 14px;
+}
+
+.hero-btn-sharp {
+  border-radius: 5px !important;
+  min-height: 46px;
+}
+
+.hero-btn-story-dark {
+  background: #ffffff !important;
+  border: 1.5px solid #ffffff !important;
+  color: #0f172a !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  padding: 11px 20px !important;
+}
+
+.hero-btn-story-dark:hover {
+  background: #f8fafc !important;
+  border-color: #f8fafc !important;
+  color: var(--red) !important;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
+}
+
+.hero-btn-story-dark .story-play-icon {
+  background: rgba(245, 45, 70, 0.12);
+  color: var(--red);
+}
+
+.hero-btn-story-dark:hover .story-play-icon {
+  background: var(--red);
+  color: #ffffff;
+}
+
+.hero-programs-on-dark {
+  margin-top: 8px;
+  gap: 16px;
+}
+
+.hero-programs-on-dark .hero-prog-card-sm-line {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+@media (max-width: 1180px) {
+  .hero-bg-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 18, 34, 0.9) 0%,
+      rgba(10, 18, 34, 0.76) 50%,
+      rgba(10, 18, 34, 0.88) 100%
+    );
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-fullbleed-section {
+    padding-block: 26px 30px;
+  }
+}
+
 .hero-ambient-glow {
   position: absolute;
   inset: 0;
@@ -1450,14 +1629,29 @@ textarea {
 }
 
 @keyframes anim-code-ambient {
-  0%, 100% { transform: scale(1) translateX(0); }
-  30% { transform: scale(1.08) translateX(-1.5px); }
-  70% { transform: scale(1.08) translateX(1.5px); }
+
+  0%,
+  100% {
+    transform: scale(1) translateX(0);
+  }
+
+  30% {
+    transform: scale(1.08) translateX(-1.5px);
+  }
+
+  70% {
+    transform: scale(1.08) translateX(1.5px);
+  }
 }
 
 @keyframes anim-code-hover {
-  0% { transform: scale(1.05) translateX(-1.5px); }
-  100% { transform: scale(1.15) translateX(1.5px); }
+  0% {
+    transform: scale(1.05) translateX(-1.5px);
+  }
+
+  100% {
+    transform: scale(1.15) translateX(1.5px);
+  }
 }
 
 /* 02. Sparkle Icon Animation: Twinkle Rotate & Pop */
@@ -1470,14 +1664,29 @@ textarea {
 }
 
 @keyframes anim-sparkle-ambient {
-  0%, 100% { transform: scale(1) rotate(0deg); }
-  45% { transform: scale(1.16) rotate(14deg); }
-  75% { transform: scale(0.95) rotate(-6deg); }
+
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+
+  45% {
+    transform: scale(1.16) rotate(14deg);
+  }
+
+  75% {
+    transform: scale(0.95) rotate(-6deg);
+  }
 }
 
 @keyframes anim-sparkle-hover {
-  0% { transform: scale(1.05) rotate(-10deg); }
-  100% { transform: scale(1.25) rotate(20deg); }
+  0% {
+    transform: scale(1.05) rotate(-10deg);
+  }
+
+  100% {
+    transform: scale(1.25) rotate(20deg);
+  }
 }
 
 /* 03. Cloud Icon Animation: Smooth Floating Bob */
@@ -1490,13 +1699,25 @@ textarea {
 }
 
 @keyframes anim-cloud-ambient {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-2.5px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-2.5px);
+  }
 }
 
 @keyframes anim-cloud-hover {
-  0% { transform: translateY(0) scale(1.05); }
-  100% { transform: translateY(-3.5px) scale(1.12); }
+  0% {
+    transform: translateY(0) scale(1.05);
+  }
+
+  100% {
+    transform: translateY(-3.5px) scale(1.12);
+  }
 }
 
 /* 04. Shield Icon Animation: Heartbeat Checkmark Pulse */
@@ -1509,15 +1730,33 @@ textarea {
 }
 
 @keyframes anim-shield-ambient {
-  0%, 100% { transform: scale(1); }
-  40% { transform: scale(1.12); }
-  60% { transform: scale(1); }
-  80% { transform: scale(1.08); }
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  40% {
+    transform: scale(1.12);
+  }
+
+  60% {
+    transform: scale(1);
+  }
+
+  80% {
+    transform: scale(1.08);
+  }
 }
 
 @keyframes anim-shield-hover {
-  0% { transform: scale(1.05); }
-  100% { transform: scale(1.2); }
+  0% {
+    transform: scale(1.05);
+  }
+
+  100% {
+    transform: scale(1.2);
+  }
 }
 
 .hero-prog-card-sm-line .prog-card-num {
@@ -1778,10 +2017,12 @@ textarea {
     transform: scale(0.85);
     opacity: 0.9;
   }
+
   50% {
     transform: scale(1.45);
     opacity: 0;
   }
+
   100% {
     transform: scale(0.85);
     opacity: 0;
@@ -1923,38 +2164,53 @@ textarea {
   }
 }
 
-/* Enquiry Form Card (Modern Card Matching Reference Design - Column Layout) */
+/* Enquiry Form Card (Modern Elevated Card - Column Layout) */
 .enquiry-card {
   color: var(--text);
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid #e2e8f0;
-  border-radius: 28px;
+  border-radius: 22px;
   flex-direction: column;
-  padding: 26px 28px 22px;
+  padding: 22px 24px 18px;
   display: flex;
   box-shadow:
-    0 20px 48px -12px rgba(15, 23, 42, 0.08),
-    0 4px 16px rgba(15, 23, 42, 0.02);
+    0 20px 48px -12px rgba(15, 23, 42, 0.14),
+    0 4px 16px rgba(15, 23, 42, 0.04);
   width: 100%;
-  max-width: 480px;
+  max-width: 450px;
   justify-self: end;
   position: relative;
   z-index: 2;
   transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
-.enquiry-card:hover {
+.hero-fullbleed-section .enquiry-card {
+  border-color: rgba(255, 255, 255, 0.35);
   box-shadow:
-    0 28px 58px -12px rgba(15, 23, 42, 0.12),
-    0 6px 20px rgba(15, 23, 42, 0.04);
+    0 24px 56px -12px rgba(0, 0, 0, 0.48),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
 }
 
-/* Eyebrow Badge Pill with Blue Indicator Dot */
+.enquiry-card:hover {
+  box-shadow:
+    0 28px 58px -12px rgba(15, 23, 42, 0.2),
+    0 6px 20px rgba(15, 23, 42, 0.06);
+}
+
+.hero-fullbleed-section .enquiry-card:hover {
+  box-shadow:
+    0 30px 64px -12px rgba(0, 0, 0, 0.56),
+    0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+/* Eyebrow Badge Pill */
 .form-badge {
-  color: #2563eb;
+  color: var(--red);
   letter-spacing: 0.06em;
-  background: #eff6ff;
-  border: 1px solid rgba(37, 99, 235, 0.16);
+  background: #fff0f2;
+  border: 1px solid rgba(245, 45, 70, 0.18);
   border-radius: 9999px;
   align-self: center;
   margin: 0 auto 8px;
@@ -1971,7 +2227,7 @@ textarea {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #2563eb;
+  background: var(--red);
   display: inline-block;
   flex-shrink: 0;
 }
@@ -1980,7 +2236,7 @@ textarea {
 .enquiry-card h2 {
   letter-spacing: -0.025em;
   margin: 0 0 4px;
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 800;
   color: #0f172a;
   line-height: 1.22;
@@ -1988,9 +2244,9 @@ textarea {
 }
 
 .enquiry-card .enquiry-subtitle,
-.enquiry-card > p {
+.enquiry-card>p {
   color: #64748b;
-  margin: 0 0 16px;
+  margin: 0 0 14px;
   font-size: 13px;
   line-height: 1.4;
   text-align: center;
@@ -2000,7 +2256,7 @@ textarea {
 .enquiry-fields-stack {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
   width: 100%;
 }
 
@@ -2013,8 +2269,8 @@ textarea {
 
 .field-label-text {
   color: #1e293b;
-  font-size: 12.5px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 650;
   margin-bottom: 4px;
   display: block;
   letter-spacing: 0.005em;
@@ -2029,60 +2285,63 @@ textarea {
 
 @media (max-width: 520px) {
   .enquiry-card {
-    padding: 22px 18px 18px;
-    border-radius: 20px;
+    padding: 20px 18px 16px;
+    border-radius: 18px;
   }
+
   .form-row-2 {
     grid-template-columns: 1fr;
-    gap: 10px;
+    gap: 9px;
   }
+
   .enquiry-card h2 {
-    font-size: 21px;
+    font-size: 20px;
   }
 }
 
 /* Inputs & Selects */
 .enquiry-card input,
 .enquiry-card select {
-  border: 1px solid #e2e8f0;
+  border: 1.5px solid #e2e8f0;
   width: 100%;
-  height: 40px;
+  height: 39px;
   color: #0f172a;
-  background: #ffffff;
+  background: #f8fafc;
   border-radius: 9px;
   outline: 0;
   margin: 0;
-  font-size: 13.5px;
+  font-size: 13px;
   font-family: inherit;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
   transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
 }
 
 .enquiry-card input {
-  padding-inline: 14px;
+  padding-inline: 13px;
 }
 
 .enquiry-card select {
   appearance: none;
-  padding: 0 36px 0 14px;
+  padding: 0 36px 0 13px;
   cursor: pointer;
 }
 
 .enquiry-card input::placeholder {
   color: #94a3b8;
-  font-size: 13.5px;
+  font-size: 13px;
 }
 
 .enquiry-card input:hover,
 .enquiry-card select:hover {
   border-color: #cbd5e1;
+  background: #ffffff;
 }
 
 .enquiry-card input:focus,
 .enquiry-card select:focus {
-  border-color: #2563eb;
+  border-color: var(--red);
   background: #ffffff;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+  box-shadow: 0 0 0 3px rgba(245, 45, 70, 0.12);
 }
 
 .select-wrap {
@@ -2105,28 +2364,28 @@ textarea {
 .form-submit {
   border: 0;
   width: 100%;
-  height: 46px;
-  min-height: 46px;
+  height: 44px;
+  min-height: 44px;
   margin-top: 12px;
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 700;
-  border-radius: 11px;
-  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%) !important;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f52d46 0%, #d9052e 100%) !important;
   color: #ffffff !important;
-  box-shadow: 0 8px 22px -3px rgba(37, 99, 235, 0.38) !important;
+  box-shadow: 0 8px 20px -3px rgba(245, 45, 70, 0.38) !important;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
 }
 
 .enquiry-submit-btn:hover:not(:disabled),
 .form-submit:hover:not(:disabled) {
-  background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 100%) !important;
+  filter: brightness(1.04);
   transform: translateY(-1px);
-  box-shadow: 0 12px 28px -3px rgba(37, 99, 235, 0.48) !important;
+  box-shadow: 0 12px 26px -3px rgba(245, 45, 70, 0.48) !important;
 }
 
 .enquiry-submit-btn:disabled,
@@ -2139,25 +2398,25 @@ textarea {
 .form-trust {
   color: #64748b;
   justify-content: center;
-  gap: 18px;
+  gap: 16px;
   margin-top: 12px;
-  padding-top: 0;
-  border-top: none;
+  padding-top: 10px;
+  border-top: 1px solid #f1f5f9;
   font-size: 11.5px;
-  font-weight: 500;
+  font-weight: 550;
   display: flex;
   align-items: center;
 }
 
 .form-trust span {
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   display: inline-flex;
 }
 
 .form-trust .trust-check-icon,
 .form-trust svg {
-  color: #2563eb;
+  color: #10b981;
   flex-shrink: 0;
 }
 
@@ -3404,6 +3663,7 @@ textarea {
     flex: 0 0 calc((100% - (4 * 16px)) / 5);
     min-width: 130px;
   }
+
   .alumni-profile img,
   .more-alumni {
     width: 124px;
@@ -3417,6 +3677,7 @@ textarea {
     flex: 0 0 calc((100% - (3 * 14px)) / 4);
     min-width: 110px;
   }
+
   .alumni-profile img,
   .more-alumni {
     width: 108px;
@@ -3431,6 +3692,7 @@ textarea {
     flex: 0 0 calc((100% - (2 * 12px)) / 3);
     min-width: 95px;
   }
+
   .alumni-profile img,
   .more-alumni {
     width: 92px;
@@ -3438,9 +3700,11 @@ textarea {
     flex: 0 0 92px;
     border-radius: 14px;
   }
+
   .alumni-name {
     font-size: 11.5px;
   }
+
   .alumni-company {
     font-size: 10.5px;
   }
