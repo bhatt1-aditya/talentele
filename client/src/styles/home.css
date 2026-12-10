@@ -835,8 +835,9 @@ textarea {
 
 .hero-bg-img {
   object-fit: cover;
-  object-position: center 50%;
-  transform: scale(1.14);
+  object-position: center bottom;
+  transform-origin: center bottom;
+  transform: scale(1.26);
   opacity: 0.95;
 }
 
@@ -981,19 +982,115 @@ textarea {
 }
 
 @media (max-width: 1180px) {
+  .hero-bg-media {
+    background: #0a1222;
+  }
+
+  .hero-bg-img {
+    top: -70px !important;
+    bottom: auto !important;
+    height: 620px !important;
+    object-fit: cover;
+    object-position: center center;
+    transform: none;
+    opacity: 0.48;
+  }
+
   .hero-bg-overlay {
     background: linear-gradient(
       180deg,
-      rgba(10, 18, 34, 0.9) 0%,
-      rgba(10, 18, 34, 0.76) 50%,
-      rgba(10, 18, 34, 0.88) 100%
+      rgba(10, 18, 34, 0.72) 0%,
+      rgba(10, 18, 34, 0.82) 320px,
+      #0a1222 540px,
+      #0a1222 100%
     );
+  }
+
+  .hero-left-editorial {
+    max-width: 680px;
+    margin-inline: auto;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-fullbleed-section .hero-title-light,
+  .hero-fullbleed-section .hero-desc-light {
+    margin-inline: auto;
+  }
+
+  .hero-cta-left-row,
+  .hero-cta-group-left {
+    justify-content: center;
+  }
+
+  .hero-fullbleed-section .hero-right-column {
+    justify-content: center;
   }
 }
 
 @media (max-width: 640px) {
+  .hero-bg-img {
+    top: -45px !important;
+    height: 440px !important;
+    opacity: 0.42;
+  }
+
+  .hero-bg-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 18, 34, 0.68) 0%,
+      rgba(10, 18, 34, 0.84) 240px,
+      #0a1222 390px,
+      #0a1222 100%
+    );
+  }
+
   .hero-fullbleed-section {
-    padding-block: 26px 30px;
+    padding-block: 24px 28px;
+  }
+
+  .hero-fullbleed-section .hero-fullbleed-shell {
+    gap: 20px;
+  }
+
+  .hero-fullbleed-grid {
+    gap: 24px;
+  }
+
+  .hero-left-editorial {
+    padding-block: 4px;
+  }
+
+  .hero-editorial-kicker {
+    font-size: 9.5px;
+    margin-bottom: 8px;
+  }
+
+  .hero-fullbleed-section .hero-title-light {
+    font-size: 27px;
+    line-height: 1.1;
+  }
+
+  .hero-fullbleed-section .hero-break-light {
+    font-size: 16.5px;
+    margin-top: 6px;
+  }
+
+  .hero-fullbleed-section .hero-desc-light {
+    font-size: 13.5px;
+    margin-bottom: 18px;
+  }
+
+  .hero-cta-group-left {
+    width: 100%;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .hero-btn-sharp {
+    flex: 1 1 160px;
+    justify-content: center;
+    min-height: 44px;
   }
 }
 
