@@ -4,147 +4,271 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  Cloud,
-  CodeXml,
+  Award,
+  BarChart3,
+  Clock3,
+  Network,
   Play,
-  ShieldCheck,
   Sparkles,
+  Users,
+  Youtube,
 } from "@/components/common/Icons";
 import { QuickEnquiryCard } from "@/components/common/QuickEnquiryCard";
+import { site } from "@/data/site";
 
-const heroPrograms = [
+function AtomIcon({ width = 22, height = 22, className = "" }: { width?: number; height?: number; className?: string }) {
+  return (
+    <svg
+      width={width}
+      height={height}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <circle cx="12" cy="12" r="1.8" fill="currentColor" />
+      <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(30 12 12)" />
+      <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(-30 12 12)" />
+      <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(90 12 12)" />
+    </svg>
+  );
+}
+
+const popularPrograms = [
   {
-    num: "01",
-    title: "Full Stack Development",
-    desc: "Build modern, production-ready web applications.",
-    href: "/courses/",
-    icon: CodeXml,
-    colorTheme: "prog-theme-blue",
-    animClass: "icon-anim-code",
+    id: "data-analytics",
+    title: "Data Analytics",
+    sub: "SQL · Power BI · Excel",
+    href: "/data-analytics-course/",
+    icon: BarChart3,
+    themeClass: "popular-theme-blue",
   },
   {
-    num: "02",
-    title: "Data Science & AI",
-    desc: "Turn data into intelligent, real-world solutions.",
+    id: "data-science",
+    title: "Data Science",
+    sub: "Python · ML · Stats",
+    href: "/data-science-course/",
+    icon: AtomIcon,
+    themeClass: "popular-theme-red",
+  },
+  {
+    id: "gen-ai",
+    title: "Gen AI / Agentic AI",
+    sub: "LLMs · RAG · Agents",
     href: "/generative-ai-course/",
     icon: Sparkles,
-    colorTheme: "prog-theme-purple",
-    animClass: "icon-anim-sparkle",
+    themeClass: "popular-theme-cyan",
   },
   {
-    num: "03",
-    title: "Cloud & DevOps",
-    desc: "Deploy, automate and scale modern technology.",
-    href: "/courses/",
-    icon: Cloud,
-    colorTheme: "prog-theme-cyan",
-    animClass: "icon-anim-cloud",
+    id: "sap",
+    title: "SAP",
+    sub: "MM, SD, FICO, TRM, ABAP, PP",
+    href: "/sap-course/",
+    icon: Network,
+    themeClass: "popular-theme-navy",
+    isSap: true,
+  },
+];
+
+const youtubeHref =
+  site.social.find((s) => s.label === "YouTube")?.href ?? "https://www.youtube.com/";
+
+const heroStats = [
+  {
+    value: "700+",
+    label: "Learners Trained",
+    sub: "",
+    icon: Users,
+    iconClass: "hero-stat-icon-gold",
   },
   {
-    num: "04",
-    title: "Software Testing",
-    desc: "Create reliable products with industry-led QA skills.",
-    href: "/software-testing-course/",
-    icon: ShieldCheck,
-    colorTheme: "prog-theme-emerald",
-    animClass: "icon-anim-shield",
+    value: "1,00,000+",
+    label: "Training Hours",
+    sub: "",
+    icon: Clock3,
+    iconClass: "hero-stat-icon-gold",
+  },
+  {
+    value: "120+",
+    label: "Learners Placed",
+    sub: "in Top MNCs",
+    icon: Award,
+    iconClass: "hero-stat-icon-gold",
+  },
+  {
+    value: "15K+",
+    label: "YouTube Subscribers",
+    sub: "(Talentele Learning)",
+    icon: Youtube,
+    iconClass: "hero-stat-icon-youtube",
+    href: youtubeHref,
   },
 ];
 
 export function Hero() {
   return (
     <section className="hero-modern-section hero-fullbleed-section" id="home">
-        {/* Full-bleed Hall of Excellence Background Wall */}
-        <div className="hero-bg-media" aria-hidden="true">
-          <Image
-            src="/images/hall-of-excellence-poster.jpg"
-            alt=""
-            fill
-            sizes="100vw"
-            className="hero-bg-img"
-            priority
-          />
-          <div className="hero-bg-overlay" />
-        </div>
+      {/* Full-bleed Hall of Excellence Background Wall */}
+      <div className="hero-bg-media" aria-hidden="true">
+        <Image
+          src="/images/hall-of-excellence-poster.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="hero-bg-img"
+          priority
+        />
+        <div className="hero-bg-overlay" />
+      </div>
 
-        <div className="shell hero-fullbleed-shell hero-modern-shell">
-          {/* Main Grid Over Image: Left (Headline + Subtitle + Buttons) vs Right (Quick Enquiry Form) */}
-          <div className="hero-main-grid hero-fullbleed-grid">
-            <div className="hero-left-column hero-left-editorial">
-              <span className="hero-editorial-kicker">
-                CAREER-FIRST TECHNOLOGY EDUCATION
-              </span>
+      <div className="shell hero-fullbleed-shell hero-modern-shell">
+        {/* Main 2-Column Grid: Left (Headline + CTAs + Popular Programs) vs Right (Quick Enquiry Form) */}
+        <div className="hero-main-grid hero-fullbleed-grid hero-ref-grid">
+          <div className="hero-left-column hero-left-editorial hero-ref-left">
+            <span className="hero-editorial-kicker">
+              CAREER-FIRST TECHNOLOGY EDUCATION
+            </span>
 
-              <h1 className="hero-modern-title hero-title-light">
-                Learn Today&apos;s{" "}
-                <span className="hero-highlight-accent">Emerging Technologies</span>
-                <span className="hero-title-break hero-break-light">
-                  Turn Your Learning into Career Opportunities.
+            <h1 className="hero-modern-title hero-title-light hero-ref-title">
+              Build In-Demand Tech Skills
+              <span className="hero-ref-title-line2">
+                <span className="hero-ref-domains">Data AI SAP</span>{" "}
+                <span className="hero-ref-with">with</span>{" "}
+                <span className="hero-highlight-accent hero-ref-brand">
+                  Talentele
+                  <svg
+                    className="hero-brand-swoosh"
+                    viewBox="0 0 180 12"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 9.5C48 2.5 126 1.5 177 7.5"
+                      stroke="currentColor"
+                      strokeWidth="3.2"
+                      strokeLinecap="round"
+                    />
+                  </svg>
                 </span>
-              </h1>
+              </span>
+            </h1>
 
-              <p className="hero-modern-desc hero-desc-light">
-                Practical, industry-aligned programs designed to move your career forward.
-              </p>
+            <p className="hero-modern-desc hero-desc-light">
+              Practical, industry-aligned programs designed to move your career forward.
+            </p>
 
-              {/* Action Buttons (Left aligned under text, matching reference layout) */}
-              <div className="hero-cta-left-row">
-                <div className="hero-cta-group hero-cta-group-left">
-                  <Link className="btn-primary hero-btn-cta hero-btn-sharp" href="/courses/">
-                    Explore Courses <ArrowRight width={17} height={17} />
-                  </Link>
-                  <Link className="hero-btn-story hero-btn-story-dark hero-btn-sharp" href="/about-us/">
-                    <span className="story-play-icon">
-                      <span className="story-play-pulse" aria-hidden="true" />
-                      <Play width={13} height={13} className="fill-current story-play-svg" />
-                    </span>
-                    <span>Watch Our Story</span>
-                  </Link>
-                </div>
+            {/* Action Buttons */}
+            <div className="hero-cta-left-row">
+              <div className="hero-cta-group hero-cta-group-left">
+                <Link className="btn-primary hero-btn-cta hero-btn-sharp" href="/courses/">
+                  Explore Courses <ArrowRight width={17} height={17} />
+                </Link>
+                <Link className="hero-btn-story hero-btn-story-dark hero-btn-sharp" href="/about-us/">
+                  <span className="story-play-icon">
+                    <span className="story-play-pulse" aria-hidden="true" />
+                    <Play width={13} height={13} className="fill-current story-play-svg" />
+                  </span>
+                  <span>Watch Our Story</span>
+                </Link>
               </div>
             </div>
 
-            {/* Right Column Over Image: Quick Enquiry Form Card */}
-            <div className="hero-right-column">
-              <QuickEnquiryCard />
+            {/* Our Popular Programs — Positioned on the Left Column below Headline */}
+            <div className="hero-popular-section">
+              <div className="hero-popular-header">
+                <div className="hero-popular-heading">
+                  <span className="hero-popular-bar" aria-hidden="true" />
+                  <span>Our Popular Programs</span>
+                </div>
+
+              </div>
+
+              <div className="hero-popular-grid">
+                {popularPrograms.map((prog) => {
+                  const IconComponent = prog.icon;
+                  return (
+                    <Link
+                      key={prog.id}
+                      href={prog.href}
+                      className={`hero-popular-card ${prog.themeClass}`}
+                    >
+                      <span className="hero-popular-accent-line" aria-hidden="true" />
+                      <div className="hero-popular-top">
+                        <span className="hero-popular-icon-wrap">
+                          {prog.isSap ? (
+                            <span className="hero-sap-badge">SAP</span>
+                          ) : (
+                            <IconComponent width={17} height={17} className="hero-popular-svg" />
+                          )}
+                        </span>
+                        <ArrowRight width={13} height={13} className="hero-popular-arrow" />
+                      </div>
+
+                      <div className="hero-popular-body">
+                        <span className="hero-popular-title">{prog.title}</span>
+                        {prog.sub ? (
+                          <span className="hero-popular-sub">{prog.sub}</span>
+                        ) : null}
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
-          {/* 4 Courses in 1 Line Column Format Over Bottom of Hero */}
-          <div className="hero-programs-one-line hero-programs-on-dark">
-            {heroPrograms.map((prog) => {
-              const IconComponent = prog.icon;
-              return (
-                <Link
-                  key={prog.num}
-                  href={prog.href}
-                  className={`hero-prog-card hero-prog-card-sm-line ${prog.colorTheme}`}
-                >
-                  <div className="prog-card-top">
-                    <span className={`prog-card-icon-wrap ${prog.animClass}`}>
-                      <IconComponent width={16} height={16} className="prog-icon-svg" />
-                    </span>
-                    <span className="prog-card-num">{prog.num}</span>
-                  </div>
-
-                  <div className="prog-card-body">
-                    <h3 className="prog-card-title">{prog.title}</h3>
-                    <p className="prog-card-desc">{prog.desc}</p>
-                  </div>
-
-                  <div className="prog-card-footer">
-                    <span className="prog-card-link">
-                      Explore course <ArrowRight width={11} height={11} className="prog-card-arrow" />
-                    </span>
-                  </div>
-
-                  <div className="prog-card-corner-shape" aria-hidden="true" />
-                </Link>
-              );
-            })}
+          {/* Right Column: Quick Enquiry Form Card */}
+          <div className="hero-right-column">
+            <QuickEnquiryCard />
           </div>
         </div>
-      </section>
+
+        {/* Bottom Full-Width Stats Bar */}
+        <div className="hero-stats-bar" aria-label="Talentele key impact metrics">
+          {heroStats.map((stat, idx) => {
+            const IconComponent = stat.icon;
+            const inner = (
+              <>
+                <span className={`hero-stat-icon ${stat.iconClass}`} aria-hidden="true">
+                  <IconComponent width={26} height={26} />
+                </span>
+                <div className="hero-stat-text">
+                  <strong className="hero-stat-value">{stat.value}</strong>
+                  <span className="hero-stat-label">
+                    {stat.label}
+                    {stat.sub ? <span className="hero-stat-sub"> {stat.sub}</span> : null}
+                  </span>
+                </div>
+              </>
+            );
+
+            return (
+              <div
+                key={stat.label}
+                className={`hero-stat-item ${idx > 0 ? "hero-stat-divider" : ""}`}
+              >
+                {stat.href ? (
+                  <Link
+                    href={stat.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hero-stat-link"
+                  >
+                    {inner}
+                  </Link>
+                ) : (
+                  <div className="hero-stat-inner">{inner}</div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
   );
 }
 
