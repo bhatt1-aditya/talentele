@@ -845,21 +845,17 @@ textarea {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(
-      90deg,
+    linear-gradient(90deg,
       rgba(10, 18, 34, 0.93) 0%,
       rgba(10, 18, 34, 0.86) 44%,
       rgba(10, 18, 34, 0.42) 62%,
       rgba(10, 18, 34, 0.16) 78%,
-      rgba(10, 18, 34, 0.28) 100%
-    ),
-    linear-gradient(
-      180deg,
+      rgba(10, 18, 34, 0.28) 100%),
+    linear-gradient(180deg,
       rgba(10, 18, 34, 0.35) 0%,
       transparent 18%,
       transparent 76%,
-      rgba(10, 18, 34, 0.78) 100%
-    );
+      rgba(10, 18, 34, 0.78) 100%);
 }
 
 .hero-fullbleed-section .hero-fullbleed-shell {
@@ -1102,11 +1098,9 @@ textarea {
 .hero-popular-card {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(
-    165deg,
-    rgba(13, 27, 54, 0.88) 0%,
-    rgba(7, 18, 37, 0.92) 100%
-  );
+  background: linear-gradient(165deg,
+      rgba(13, 27, 54, 0.88) 0%,
+      rgba(7, 18, 37, 0.92) 100%);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -1132,11 +1126,9 @@ textarea {
 
 .hero-popular-card:hover {
   transform: translateY(-3px);
-  background: linear-gradient(
-    165deg,
-    rgba(19, 36, 70, 0.96) 0%,
-    rgba(10, 22, 46, 0.98) 100%
-  );
+  background: linear-gradient(165deg,
+      rgba(19, 36, 70, 0.96) 0%,
+      rgba(10, 22, 46, 0.98) 100%);
   border-color: rgba(245, 45, 70, 0.65);
   box-shadow:
     0 14px 28px -6px rgba(245, 45, 70, 0.26),
@@ -1277,12 +1269,10 @@ textarea {
 .hero-stats-bar {
   width: 100%;
   margin-top: 2px;
-  background: linear-gradient(
-    90deg,
-    rgba(7, 18, 37, 0.94) 0%,
-    rgba(13, 27, 54, 0.96) 50%,
-    rgba(7, 18, 37, 0.94) 100%
-  );
+  background: linear-gradient(90deg,
+      rgba(7, 18, 37, 0.94) 0%,
+      rgba(13, 27, 54, 0.96) 50%,
+      rgba(7, 18, 37, 0.94) 100%);
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-top: 2px solid rgba(245, 45, 70, 0.72);
   border-radius: 14px;
@@ -1419,13 +1409,11 @@ textarea {
   }
 
   .hero-bg-overlay {
-    background: linear-gradient(
-      180deg,
-      rgba(10, 18, 34, 0.72) 0%,
-      rgba(10, 18, 34, 0.82) 320px,
-      #0a1222 540px,
-      #0a1222 100%
-    );
+    background: linear-gradient(180deg,
+        rgba(10, 18, 34, 0.72) 0%,
+        rgba(10, 18, 34, 0.82) 320px,
+        #0a1222 540px,
+        #0a1222 100%);
   }
 
   .hero-left-editorial {
@@ -1496,13 +1484,11 @@ textarea {
   }
 
   .hero-bg-overlay {
-    background: linear-gradient(
-      180deg,
-      rgba(10, 18, 34, 0.68) 0%,
-      rgba(10, 18, 34, 0.84) 240px,
-      #0a1222 390px,
-      #0a1222 100%
-    );
+    background: linear-gradient(180deg,
+        rgba(10, 18, 34, 0.68) 0%,
+        rgba(10, 18, 34, 0.84) 240px,
+        #0a1222 390px,
+        #0a1222 100%);
   }
 
   .hero-fullbleed-section {
