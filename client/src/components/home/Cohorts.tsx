@@ -1,22 +1,79 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Image from "next/image";
+import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
   CalendarDays,
   ChevronDown,
+  ChevronRight,
   Clock,
+  GraduationCap,
   MapPin,
-  Phone,
-  Sparkles,
 } from "@/components/common/Icons";
 import { ToolLogo } from "@/components/common/ToolLogo";
 import { upcomingCohorts, type CohortItem } from "@/data/cohorts";
-import { site } from "@/data/site";
 import { serverApi } from "@/lib/server-api";
 import { SectionHeading } from "./SectionHeading";
+
+const cohortHighlightsStrip: {
+  title: string;
+  subtitle: string;
+  icon: ReactNode;
+}[] = [
+  {
+    title: "Expert Trainers",
+    subtitle: "Industry Professionals",
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M8.5 13.5 7 22l5-2.5L17 22l-1.5-8.5" fill="#F52D46" />
+        <circle cx="12" cy="9" r="6.5" fill="#FFE4E8" stroke="#F52D46" strokeWidth="1.6" />
+        <circle cx="12" cy="9" r="3.5" fill="#F52D46" />
+        <path d="m10.7 9 .9.9 1.8-1.9" stroke="#fff" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
+  },
+  {
+    title: "Hands-on Projects",
+    subtitle: "Real-World Experience",
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M9 6V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V6" stroke="#B8042A" strokeWidth="1.8" strokeLinecap="round" />
+        <rect x="3" y="6" width="18" height="14" rx="2.5" fill="#F52D46" />
+        <path d="M3 10.5h18" stroke="#FFE4E8" strokeWidth="1.4" />
+        <rect x="10.2" y="9" width="3.6" height="3" rx="0.8" fill="#FFFFFF" />
+      </svg>
+    ),
+  },
+  {
+    title: "Certification",
+    subtitle: "Boost Your Career",
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M9 14.5 7.5 22l4.5-2.2L16.5 22 15 14.5" fill="#D9052E" />
+        <path
+          d="M12 2.5 14.1 4l2.5-.3.9 2.4 2.2 1.2-.6 2.5 1.1 2.3-1.8 1.8.2 2.5-2.5.6-1.4 2.1-2.5-.7-2.5.7-1.4-2.1-2.5-.6.2-2.5-1.8-1.8 1.1-2.3-.6-2.5 2.2-1.2.9-2.4 2.5.3L12 2.5Z"
+          fill="#F52D46"
+        />
+        <circle cx="12" cy="10.8" r="3.4" fill="#FFFFFF" />
+        <path d="m10.6 10.9 1 1 2-2" stroke="#F52D46" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
+  },
+  {
+    title: "Dedicated Support",
+    subtitle: "From Enrolment to Placement",
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4.5 13v-1.5a7.5 7.5 0 0 1 15 0V13" stroke="#B8042A" strokeWidth="2" strokeLinecap="round" />
+        <rect x="3" y="11.5" width="3.5" height="6" rx="1.75" fill="#F52D46" />
+        <rect x="17.5" y="11.5" width="3.5" height="6" rx="1.75" fill="#F52D46" />
+        <path d="M19 17.5c0 2-1.6 3.5-4.5 3.5H12" stroke="#B8042A" strokeWidth="1.8" strokeLinecap="round" />
+        <circle cx="12" cy="21" r="1.4" fill="#F52D46" />
+      </svg>
+    ),
+  },
+];
 
 const filterCategories = [
   "All Programs",
@@ -32,17 +89,24 @@ export function Cohorts() {
   const [cohortList, setCohortList] = useState<CohortItem[]>(upcomingCohorts);
 
   useEffect(() => {
+    const mergeWithSeed = (items: any[]) =>
+      items.map((item: any) => {
+        const seed = upcomingCohorts.find((c) => c.slug === item.slug || c.id === item.id);
+        if (!seed) return item;
+        return {
+          ...seed,
+          ...item,
+          category: item.category || seed.category,
+        };
+      });
+
     // 1. Hydrate from localStorage
     try {
       const stored = localStorage.getItem("talentele_admin_cohorts");
       if (stored) {
         const parsed = JSON.parse(stored);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          const merged = parsed.map((item: any) => {
-            const seed = upcomingCohorts.find((c) => c.slug === item.slug || c.id === item.id);
-            return seed ? { ...seed, ...item } : item;
-          });
-          setCohortList(merged);
+          setCohortList(mergeWithSeed(parsed));
         }
       }
     } catch {}
@@ -50,11 +114,7 @@ export function Cohorts() {
     // 2. Fetch from server API in background
     serverApi.getCohorts().then((res) => {
       if (res.success && Array.isArray(res.data) && res.data.length > 0) {
-        const merged = res.data.map((item: any) => {
-          const seed = upcomingCohorts.find((c) => c.slug === item.slug || c.id === item.id);
-          return seed ? { ...seed, ...item } : item;
-        });
-        setCohortList(merged);
+        setCohortList(mergeWithSeed(res.data));
         try {
           localStorage.setItem("talentele_admin_cohorts", JSON.stringify(res.data));
         } catch {}
@@ -62,12 +122,28 @@ export function Cohorts() {
     }).catch(() => {});
   }, []);
 
-  const filteredCohorts =
-    activeCategory === "All Programs"
-      ? cohortList
-      : cohortList.filter((c) => c.category === activeCategory);
+  function matchesCategory(cohort: CohortItem, categoryTab: string) {
+    if (categoryTab === "All Programs") return true;
+    const cat = (cohort.category || "").toLowerCase();
+    const title = (cohort.courseTitle || "").toLowerCase();
+    if (categoryTab === "Data & Analytics") {
+      return cat.includes("data & analytics") || cat.includes("analytics");
+    }
+    if (categoryTab === "AI & Machine Learning") {
+      return cat.includes("ai") || cat.includes("machine learning") || title.includes("data science") || title.includes("ai");
+    }
+    if (categoryTab === "Business Intelligence") {
+      return cat.includes("business intelligence") || cat.includes("bi") || title.includes("power bi") || title.includes("business analytics");
+    }
+    if (categoryTab === "Enterprise Software") {
+      return cat.includes("enterprise") || cat.includes("sap") || title.includes("sap") || title.includes("testing");
+    }
+    return cohort.category === categoryTab;
+  }
 
-  const displayedCohorts = showAll ? filteredCohorts : filteredCohorts.slice(0, 2);
+  const filteredCohorts = cohortList.filter((c) => matchesCategory(c, activeCategory));
+
+  const displayedCohorts = showAll ? filteredCohorts : filteredCohorts.slice(0, 4);
 
   return (
     <section className="section-home cohorts-section" id="upcoming-batches" aria-labelledby="cohorts-title">
@@ -75,18 +151,17 @@ export function Cohorts() {
         {/* Section Header */}
         <div className="section-top">
           <SectionHeading
-            // eyebrow="UPCOMING TRAINING PROGRAMS"
             title="Upcoming Courses and Batches"
             highlight="Courses and Batches"
             description="Explore our upcoming training programs, available learning formats and batch schedules. Connect with our team for confirmed admission dates."
           />
-          <Link className="text-link" href="/courses/">
-            View All Courses <ArrowRight width={17} height={17} />
+          <Link className="prog-view-all-pill" href="/courses/">
+            View All Courses <ArrowRight width={15} height={15} />
           </Link>
         </div>
 
         {/* Category Filter Pills */}
-        <div className="cohort-filter-bar" role="tablist" aria-label="Course categories">
+        <div className="cohort-filter-bar prog-filter-bar" role="tablist" aria-label="Course categories">
           {filterCategories.map((cat) => (
             <button
               key={cat}
@@ -104,95 +179,89 @@ export function Cohorts() {
           ))}
         </div>
 
-        {/* Professional Course Batch Schedule List */}
-        <div className="cohort-schedule-list" role="tabpanel">
-          {displayedCohorts.map((cohort) => (
-            <article key={cohort.id} className="cohort-schedule-row">
-              {/* 1. Real Course Thumbnail & Category */}
-              <div className="cohort-row-media">
-                <Image
-                  src={cohort.image}
-                  alt={`Talentele ${cohort.courseTitle} batch`}
-                  fill
-                  sizes="(min-width: 1024px) 240px, 100vw"
-                  className="cohort-row-img"
-                />
-                <span className="cohort-row-tag">{cohort.category}</span>
-              </div>
+        {/* Structured Course Batch Table Card (Without Key Tools, With Real Brand Icons) */}
+        <div className="prog-table-card" role="tabpanel">
+          <div className="prog-table-header" aria-hidden="true">
+            <div className="prog-th">
+              <GraduationCap width={16} height={16} />
+              <span>Course Name</span>
+            </div>
+            <div className="prog-th">
+              <CalendarDays width={15} height={15} />
+              <span>Schedule</span>
+            </div>
+            <div className="prog-th">
+              <Clock width={15} height={15} />
+              <span>Duration</span>
+            </div>
+            <div className="prog-th">
+              <MapPin width={15} height={15} />
+              <span>Mode</span>
+            </div>
+            <div className="prog-th prog-th-action">
+              <span>Action</span>
+            </div>
+          </div>
 
-              {/* 2. Course Details & Curriculum Summary */}
-              <div className="cohort-row-body">
-                <div className="cohort-row-title-wrap">
-                  <h3>
-                    <Link href={`/${cohort.slug}-course/`}>
-                      {cohort.courseTitle}
-                    </Link>
-                  </h3>
-                  <span className={`status-pill status-${cohort.statusTone}`}>
-                    <span className="status-dot" />
-                    {cohort.status}
+          <div className="prog-table-body">
+            {displayedCohorts.map((cohort) => (
+              <article key={cohort.id} className="prog-table-row">
+                {/* Course Name & Real Icon */}
+                <div className="prog-td prog-td-name">
+                  <span className="prog-row-icon-badge" aria-hidden="true">
+                    <ToolLogo name={cohort.courseTitle} width={24} height={24} />
                   </span>
+                  <div className="prog-row-text">
+                    <h3>{cohort.courseTitle}</h3>
+                    <p>{cohort.summary}</p>
+                  </div>
                 </div>
 
-                {/* <p className="cohort-row-summary">{cohort.summary}</p> */}
-
-                {/* Practical Tools Covered */}
-                <div className="cohort-tool-tags">
-                  <span className="tool-label">Key Tools:</span>
-                  {cohort.tools.map((tool) => (
-                    <span key={tool} className="tool-tag">
-                      <ToolLogo name={tool} width={12} height={12} className="tool-tag-icon" />
-                      <span>{tool}</span>
-                    </span>
-                  ))}
+                {/* Schedule */}
+                <div className="prog-td prog-td-meta">
+                  <CalendarDays width={15} height={15} className="prog-meta-icon" aria-hidden="true" />
+                  <div>
+                    <strong>{cohort.schedule}</strong>
+                  </div>
                 </div>
 
-                {/* Verified Batch Metadata */}
-                <div className="cohort-row-meta">
-                  <span>
-                    <CalendarDays width={14} height={14} />
-                    <span><b>Schedule:</b> {cohort.schedule}</span>
-                  </span>
-                  <span>
-                    <Clock width={14} height={14} />
-                    <span><b>Duration:</b> {cohort.duration}</span>
-                  </span>
-                  <span>
-                    <MapPin width={14} height={14} />
-                    <span><b>Mode:</b> {cohort.mode}</span>
-                  </span>
+                {/* Duration */}
+                <div className="prog-td prog-td-meta">
+                  <Clock width={15} height={15} className="prog-meta-icon" aria-hidden="true" />
+                  <div>
+                    <strong>{cohort.duration}</strong>
+                  </div>
                 </div>
 
-                {/* Practical Highlights */}
-                {/* <p className="cohort-row-highlights">
-                  <ShieldCheck width={13} height={13} className="shrink-0 text-emerald-600" />
-                  <span>{cohort.highlights}</span>
-                </p> */}
-              </div>
+                {/* Mode */}
+                <div className="prog-td prog-td-meta">
+                  <MapPin width={15} height={15} className="prog-meta-icon" aria-hidden="true" />
+                  <div>
+                    <strong>{cohort.mode}</strong>
+                  </div>
+                </div>
 
-              {/* 3. Direct Actions */}
-              <div className="cohort-row-actions">
-                <Link
-                  href={`/contact-us/?course=${cohort.slug}`}
-                  className="btn-primary cohort-action-primary"
-                >
-                  <span>Enquire for Batch</span>
-                  <ArrowRight width={15} height={15} />
-                </Link>
-
-                <Link
-                  href={`/${cohort.slug}-course/`}
-                  className="btn-outline cohort-action-secondary"
-                >
-                  <span>View Syllabus</span>
-                </Link>
-              </div>
-            </article>
-          ))}
+                {/* Action */}
+                <div className="prog-td prog-td-action">
+                  <Link
+                    href={`/contact-us/?course=${cohort.slug}`}
+                    className="prog-row-cta-btn"
+                  >
+                    <span>Enquire for Batch</span>
+                    <ArrowRight width={14} height={14} />
+                  </Link>
+                  <Link href={`/${cohort.slug}-course/`} className="prog-row-syllabus-link">
+                    <span>View Syllabus</span>
+                    <ChevronRight width={13} height={13} />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
 
         {/* Show More / Show Less Toggle Button */}
-        {filteredCohorts.length > 2 && (
+        {filteredCohorts.length > 4 && (
           <div className="cohort-toggle-wrap">
             <button
               type="button"
@@ -203,7 +272,7 @@ export function Cohorts() {
               <span>
                 {showAll
                   ? "Show Less Batches"
-                  : `View More Batches (+${filteredCohorts.length - 2} More)`}
+                  : `View More Batches (+${filteredCohorts.length - 4} More)`}
               </span>
               <ChevronDown
                 width={16}
@@ -214,30 +283,26 @@ export function Cohorts() {
           </div>
         )}
 
-        {/* Informative Admissions Notice Banner */}
-        <div className="cohort-admissions-banner">
-          <div className="banner-content">
-            <span className="banner-kicker">
-              <Sparkles width={14} height={14} className="text-red-500" />
-              Custom Timings & Corporate Cohorts
-            </span>
-            <h4>Need a specialized weekend schedule or 1-on-1 profile guidance?</h4>
-            <p>
-              Our academic advisors in Nayapalli, Bhubaneswar can evaluate your current work hours
-              and recommend flexible weekday or weekend timings.
-            </p>
+        {/* Bottom Feature Strip Card */}
+        <div className="prog-bottom-strip">
+          <div className="prog-strip-items">
+            {cohortHighlightsStrip.map((item) => (
+              <div key={item.title} className="prog-strip-item">
+                <span className="prog-strip-icon" aria-hidden="true">
+                  {item.icon}
+                </span>
+                <div className="prog-strip-text">
+                  <strong>{item.title}</strong>
+                  <span>{item.subtitle}</span>
+                </div>
+              </div>
+            ))}
           </div>
 
-          <div className="banner-actions">
-            <a href={site.phone.href} className="btn-phone-contact">
-              <Phone width={15} height={15} />
-              <span>Call {site.phone.display}</span>
-            </a>
-            <Link href="/contact-us/" className="btn-primary">
-              <span>Book Free Counselling</span>
-              <ArrowRight width={15} height={15} />
-            </Link>
-          </div>
+          <Link href="/courses/" className="prog-strip-explore-btn">
+            <span>Explore More Courses</span>
+            <ArrowRight width={15} height={15} />
+          </Link>
         </div>
       </div>
     </section>
