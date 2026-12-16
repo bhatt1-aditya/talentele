@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -79,27 +80,39 @@ const youtubeHref =
 
 const heroStats = [
   {
+    target: 700,
+    suffix: "+",
+    useIndianFormat: false,
     value: "700+",
     label: "Learners Trained",
     sub: "",
     icon: Users,
-    iconClass: "hero-stat-icon-gold",
+    iconClass: "hero-stat-icon-blue",
   },
   {
+    target: 100000,
+    suffix: "+",
+    useIndianFormat: true,
     value: "1,00,000+",
     label: "Training Hours",
     sub: "",
     icon: Clock3,
-    iconClass: "hero-stat-icon-gold",
+    iconClass: "hero-stat-icon-purple",
   },
   {
+    target: 120,
+    suffix: "+",
+    useIndianFormat: false,
     value: "120+",
     label: "Learners Placed",
     sub: "in Top MNCs",
     icon: Award,
-    iconClass: "hero-stat-icon-gold",
+    iconClass: "hero-stat-icon-amber",
   },
   {
+    target: 15,
+    suffix: "K+",
+    useIndianFormat: false,
     value: "15K+",
     label: "YouTube Subscribers",
     sub: "(Talentele Learning)",
@@ -110,6 +123,64 @@ const heroStats = [
 ];
 
 export function Hero() {
+  const statsBarRef = useRef<HTMLDivElement>(null);
+  const [statsInView, setStatsInView] = useState(false);
+  const [statDisplays, setStatDisplays] = useState<string[]>(() =>
+    heroStats.map((s) => "0" + s.suffix)
+  );
+
+  useEffect(() => {
+    const el = statsBarRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setStatsInView(true);
+        } else {
+          setStatsInView(false);
+          setStatDisplays(heroStats.map((s) => "0" + s.suffix));
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!statsInView) return;
+
+    const duration = 1800;
+    const startTime = performance.now();
+    let animId: number;
+
+    const update = (now: number) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(1, elapsed / duration);
+      const eased = 1 - Math.pow(1 - progress, 4);
+
+      setStatDisplays(
+        heroStats.map((s) => {
+          if (progress >= 1) return s.value;
+          const current = Math.floor(eased * s.target);
+          const formatted = s.useIndianFormat
+            ? current.toLocaleString("en-IN")
+            : String(current);
+          return formatted + s.suffix;
+        })
+      );
+
+      if (progress < 1) {
+        animId = requestAnimationFrame(update);
+      }
+    };
+
+    animId = requestAnimationFrame(update);
+    return () => cancelAnimationFrame(animId);
+  }, [statsInView]);
+
   return (
     <section className="hero-modern-section hero-fullbleed-section" id="home">
       {/* Full-bleed Hall of Excellence Background Wall */}
@@ -228,16 +299,20 @@ export function Hero() {
         </div>
 
         {/* Bottom Full-Width Stats Bar */}
-        <div className="hero-stats-bar" aria-label="Talentele key impact metrics">
+        <div
+          ref={statsBarRef}
+          className="hero-stats-bar"
+          aria-label="Talentele key impact metrics"
+        >
           {heroStats.map((stat, idx) => {
             const IconComponent = stat.icon;
             const inner = (
               <>
                 <span className={`hero-stat-icon ${stat.iconClass}`} aria-hidden="true">
-                  <IconComponent width={26} height={26} />
+                  <IconComponent width={24} height={24} />
                 </span>
                 <div className="hero-stat-text">
-                  <strong className="hero-stat-value">{stat.value}</strong>
+                  <strong className="hero-stat-value">{statDisplays[idx]}</strong>
                   <span className="hero-stat-label">
                     {stat.label}
                     {stat.sub ? <span className="hero-stat-sub"> {stat.sub}</span> : null}

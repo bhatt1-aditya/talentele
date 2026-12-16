@@ -19,6 +19,7 @@ export type CohortItem = {
   image: StaticImageData;
   summary: string;
   tools: string[];
+  startDate?: string;
   schedule: string;
   duration: string;
   mode: string;
@@ -41,6 +42,7 @@ export const upcomingCohorts: CohortItem[] = [
     summary:
       "Comprehensive practical training covering SQL query mastery, Advanced Excel modeling, and enterprise Power BI dashboard architecture.",
     tools: ["SQL", "Power BI", "Excel", "Python", "DAX"],
+    startDate: "22 Dec 2026",
     schedule: "Weekday & Weekend Batches",
     duration: "16–20 Weeks (Practical)",
     mode: "Classroom (Nayapalli, Bhubaneswar) & Live Online",
@@ -57,6 +59,7 @@ export const upcomingCohorts: CohortItem[] = [
     summary:
       "Transform business data into executive decision models with financial analytics, statistical reporting, and KPI storytelling.",
     tools: ["Power BI", "Tableau", "Excel VBA", "Financial Modeling", "KPIs"],
+    startDate: "28 Dec 2026",
     schedule: "Weekday & Weekend Batches",
     duration: "16 Weeks (Hands-on)",
     mode: "Classroom (Nayapalli) & Live Online",
@@ -73,6 +76,7 @@ export const upcomingCohorts: CohortItem[] = [
     summary:
       "End-to-end data science pipelines: machine learning algorithms, predictive modeling, statistical inference, and real-world project portfolios.",
     tools: ["Python", "Pandas", "Scikit-Learn", "TensorFlow", "MLflow"],
+    startDate: "05 Jan 2027",
     schedule: "Weekend Specialized Cohort",
     duration: "20–24 Weeks",
     mode: "Classroom & Live Interactive Online",
@@ -89,6 +93,7 @@ export const upcomingCohorts: CohortItem[] = [
     summary:
       "Master LLMs, prompt engineering, LangChain, RAG architecture, and autonomous multi-agent systems for modern tech roles.",
     tools: ["OpenAI", "LangChain", "Python", "LlamaIndex", "ChromaDB"],
+    startDate: "12 Jan 2027",
     schedule: "Weekend Intensive Track",
     duration: "12–14 Weeks",
     mode: "Live Interactive Online & Classroom",
@@ -105,6 +110,7 @@ export const upcomingCohorts: CohortItem[] = [
     summary:
       "Learn how software is tested: manual test design, defect reporting, Selenium UI automation, and API testing with Postman and Jenkins.",
     tools: ["Selenium", "Postman", "JIRA", "JUnit", "Jenkins", "SQL"],
+    startDate: "18 Jan 2027",
     schedule: "Weekday & Weekend Cohorts",
     duration: "12–16 Weeks",
     mode: "Classroom Lab & Live Online",
@@ -121,6 +127,7 @@ export const upcomingCohorts: CohortItem[] = [
     summary:
       "Master DAX expressions, star schema data modeling, automated gateway refreshes, and enterprise client reporting.",
     tools: ["Power BI Desktop", "Power BI Service", "DAX", "SQL", "Power Query"],
+    startDate: "24 Jan 2027",
     schedule: "Flexible Weekend & Evening Batches",
     duration: "8–10 Weeks (Intensive)",
     mode: "Classroom Lab & Live Online",
@@ -137,6 +144,7 @@ export const upcomingCohorts: CohortItem[] = [
     summary:
       "Enterprise software consulting training covering financial accounting (FICO), materials management (MM), and business processes.",
     tools: ["SAP FICO", "SAP MM", "SAP SD", "SAP S/4HANA", "ABAP Basics"],
+    startDate: "02 Feb 2027",
     schedule: "Weekend & Weekday Intensive",
     duration: "16–20 Weeks",
     mode: "Classroom (Nayapalli, Bhubaneswar)",
@@ -153,6 +161,7 @@ export const upcomingCohorts: CohortItem[] = [
     summary:
       "Learn Python programming from scratch: core syntax, data structures, automated ETL scripts, web scraping, and data manipulation.",
     tools: ["Python 3", "NumPy", "Pandas", "Matplotlib", "Jupyter", "Git"],
+    startDate: "08 Feb 2027",
     schedule: "Weekday & Weekend Batches",
     duration: "10–12 Weeks",
     mode: "Classroom Lab & Live Online",
@@ -169,6 +178,7 @@ export const upcomingCohorts: CohortItem[] = [
     summary:
       "Go beyond basics with enterprise formula logic, dynamic arrays, pivot tables, automated macros, and professional MIS reporting.",
     tools: ["Excel", "Power Query", "XLOOKUP", "Pivot Tables", "Macros"],
+    startDate: "14 Feb 2027",
     schedule: "Weekend Specialized Track",
     duration: "6–8 Weeks",
     mode: "Classroom Lab & Live Online",
@@ -185,6 +195,7 @@ export const upcomingCohorts: CohortItem[] = [
     summary:
       "Learn to retrieve, combine and summarise data from relational databases with SQL — an essential skill for analysts and developers.",
     tools: ["SQL", "PostgreSQL", "MySQL", "DBeaver", "Database Schema"],
+    startDate: "20 Feb 2027",
     schedule: "Weekday & Weekend Batches",
     duration: "6–8 Weeks",
     mode: "Classroom Lab & Live Online",

@@ -179,7 +179,7 @@ export function Cohorts() {
           ))}
         </div>
 
-        {/* Structured Course Batch Table Card (Without Key Tools, With Real Brand Icons) */}
+        {/* Structured Course Batch Table Card (With Start Date, Without Key Tools & Schedule, With Real Brand Icons) */}
         <div className="prog-table-card" role="tabpanel">
           <div className="prog-table-header" aria-hidden="true">
             <div className="prog-th">
@@ -188,7 +188,7 @@ export function Cohorts() {
             </div>
             <div className="prog-th">
               <CalendarDays width={15} height={15} />
-              <span>Schedule</span>
+              <span>Start Date</span>
             </div>
             <div className="prog-th">
               <Clock width={15} height={15} />
@@ -217,11 +217,12 @@ export function Cohorts() {
                   </div>
                 </div>
 
-                {/* Schedule */}
+                {/* Start Date */}
                 <div className="prog-td prog-td-meta">
                   <CalendarDays width={15} height={15} className="prog-meta-icon" aria-hidden="true" />
                   <div>
-                    <strong>{cohort.schedule}</strong>
+                    <strong className="prog-start-date-val">{cohort.startDate || "Upcoming Batch"}</strong>
+                    <span>Next Cohort</span>
                   </div>
                 </div>
 

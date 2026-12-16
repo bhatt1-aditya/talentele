@@ -80,6 +80,13 @@ const proofItems: ProofItem[] = [
   },
 ];
 
+const proofThemes = [
+  "proof-theme-blue",
+  "proof-theme-amber",
+  "proof-theme-purple",
+  "proof-theme-red",
+];
+
 export function ProofStrip() {
   const pathname = usePathname();
   const sectionRef = useRef<HTMLElement>(null);
@@ -172,7 +179,7 @@ export function ProofStrip() {
             href={item.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="proof-item"
+            className={`proof-item ${proofThemes[idx] || ""}`}
             title={`View Talentele on ${item.label}`}
           >
             <span className="proof-mark" aria-hidden="true">
