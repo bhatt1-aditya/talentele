@@ -78,20 +78,20 @@ const youtubeHref =
   site.social.find((s) => s.label === "YouTube")?.href ?? "https://www.youtube.com/";
 
 const heroStudentImages = [
-  "abhijeet.jpg", "abhishek-1.jpg", "abhishek2.jpg", "ambit-1.jpg", "ambit.jpg",
-  "amulya.jpg", "antaryami.jpg", "arpita-1.jpg", "bighnesar.jpg", "chandan.jpg",
-  "charan.jpg", "deepak.jpg", "deepti-2.jpg", "devi.jpg", "dibya.jpg",
-  "durga.jpg", "gangadhar.jpg", "gopal.jpg", "harish.jpg", "koel.jpg",
-  "laxmipriya.jpg", "manas.jpg", "monalisha-2.jpg", "monalisha.jpg", "nishank.jpg",
-  "pavan.jpg", "payal.jpg", "pritikant.jpg", "priyanka.png", "priyaranjan.jpg",
-  "puja.jpg", "rojaline.jpg", "rosan.jpg", "sachikant.jpg", "sambit-1.jpg",
-  "sambit.jpg", "sandeep.jpg", "sangita.jpg", "satayjit.jpg", "satya.jpg",
-  "satyabira.jpg", "seetal.jpg", "shurti.jpg", "sibasankar.jpg", "sikan.jpg",
-  "sohil.jpg", "soumya.jpg", "srilipa.jpg", "subhashis.jpg", "subhashish.jpg",
-  "subhashree.jpg", "suchismita.jpg", "sujit.jpg", "suraj.jpg", "surya.jpg",
-  "suryakant-1.jpg", "suryakanta.jpg", "tanmayi.jpg", "tapas.jpg", "tathgat.jpg",
-  "vikas.jpg",
-].map((name) => (name === "priyanka.png" ? "priyanka.jpg" : name));
+  "abhijeet.webp", "abhishek-1.webp", "abhishek2.webp", "ambit-1.webp", "ambit.webp",
+  "amulya.webp", "antaryami.webp", "arpita-1.webp", "bighnesar.webp", "chandan.webp",
+  "charan.webp", "deepak.webp", "deepti-2.webp", "devi.webp", "dibya.webp",
+  "durga.webp", "gangadhar.webp", "gopal.webp", "harish.webp", "koel.webp",
+  "laxmipriya.webp", "manas.webp", "monalisha-2.webp", "monalisha.webp", "nishank.webp",
+  "pavan.webp", "payal.webp", "pritikant.webp", "priyanka.webp", "priyaranjan.webp",
+  "puja.webp", "rojaline.webp", "rosan.webp", "sachikant.webp", "sambit-1.webp",
+  "sambit.webp", "sandeep.webp", "sangita.webp", "satayjit.webp", "satya.webp",
+  "satyabira.webp", "seetal.webp", "shurti.webp", "sibasankar.webp", "sikan.webp",
+  "sohil.webp", "soumya.webp", "srilipa.webp", "subhashis.webp", "subhashish.webp",
+  "subhashree.webp", "suchismita.webp", "sujit.webp", "suraj.webp", "surya.webp",
+  "suryakant-1.webp", "suryakanta.webp", "tanmayi.webp", "tapas.webp", "tathgat.webp",
+  "vikas.webp",
+];
 
 const heroStudentRows = [
   { items: heroStudentImages.slice(0, 13), dir: "left" as const, speedClass: "hero-row-slow" },
