@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -77,6 +76,30 @@ const popularPrograms = [
 
 const youtubeHref =
   site.social.find((s) => s.label === "YouTube")?.href ?? "https://www.youtube.com/";
+
+const heroStudentImages = [
+  "abhijeet.jpg", "abhishek-1.jpg", "abhishek2.jpg", "ambit-1.jpg", "ambit.jpg",
+  "amulya.jpg", "antaryami.jpg", "arpita-1.jpg", "bighnesar.jpg", "chandan.jpg",
+  "charan.jpg", "deepak.jpg", "deepti-2.jpg", "devi.jpg", "dibya.jpg",
+  "durga.jpg", "gangadhar.jpg", "gopal.jpg", "harish.jpg", "koel.jpg",
+  "laxmipriya.jpg", "manas.jpg", "monalisha-2.jpg", "monalisha.jpg", "nishank.jpg",
+  "pavan.jpg", "payal.jpg", "pritikant.jpg", "priyanka.png", "priyaranjan.jpg",
+  "puja.jpg", "rojaline.jpg", "rosan.jpg", "sachikant.jpg", "sambit-1.jpg",
+  "sambit.jpg", "sandeep.jpg", "sangita.jpg", "satayjit.jpg", "satya.jpg",
+  "satyabira.jpg", "seetal.jpg", "shurti.jpg", "sibasankar.jpg", "sikan.jpg",
+  "sohil.jpg", "soumya.jpg", "srilipa.jpg", "subhashis.jpg", "subhashish.jpg",
+  "subhashree.jpg", "suchismita.jpg", "sujit.jpg", "suraj.jpg", "surya.jpg",
+  "suryakant-1.jpg", "suryakanta.jpg", "tanmayi.jpg", "tapas.jpg", "tathgat.jpg",
+  "vikas.jpg",
+].map((name) => (name === "priyanka.png" ? "priyanka.jpg" : name));
+
+const heroStudentRows = [
+  { items: heroStudentImages.slice(0, 13), dir: "left" as const, speedClass: "hero-row-slow" },
+  { items: heroStudentImages.slice(13, 25), dir: "right" as const, speedClass: "hero-row-med" },
+  { items: heroStudentImages.slice(25, 37), dir: "left" as const, speedClass: "hero-row-fast" },
+  { items: heroStudentImages.slice(37, 49), dir: "right" as const, speedClass: "hero-row-slow" },
+  { items: heroStudentImages.slice(49, 61), dir: "left" as const, speedClass: "hero-row-med" },
+];
 
 const heroStats = [
   {
@@ -183,16 +206,33 @@ export function Hero() {
 
   return (
     <section className="hero-modern-section hero-fullbleed-section" id="home">
-      {/* Full-bleed Hall of Excellence Background Wall */}
-      <div className="hero-bg-media" aria-hidden="true">
-        <Image
-          src="/images/hall-of-excellence-poster.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          className="hero-bg-img"
-          priority
-        />
+      {/* Animated Multi-Row Student Placement Wall (Left-Right Marquee + Top-Bottom Float) */}
+      <div className="hero-bg-media hero-wall-container" aria-hidden="true">
+        <div className="hero-wall-float">
+          {heroStudentRows.map((row, rowIdx) => {
+            const loopItems = [...row.items, ...row.items];
+            return (
+              <div
+                key={`hero-row-${rowIdx}`}
+                className={`hero-wall-row ${
+                  row.dir === "left" ? "hero-marquee-left" : "hero-marquee-right"
+                } ${row.speedClass}`}
+              >
+                {loopItems.map((imgName, idx) => (
+                  <div key={`${rowIdx}-${imgName}-${idx}`} className="hero-wall-card">
+                    <img
+                      src={`/images/hero-students/${imgName}`}
+                      alt=""
+                      loading="eager"
+                      decoding="async"
+                      className="hero-wall-img"
+                    />
+                  </div>
+                ))}
+              </div>
+            );
+          })}
+        </div>
         <div className="hero-bg-overlay" />
       </div>
 
