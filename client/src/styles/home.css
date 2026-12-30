@@ -6048,7 +6048,7 @@ textarea {
 }
 
 .our-team-left {
-  animation: heroMarqueeLeft 75s linear infinite;
+  animation: heroMarqueeLeft 125s linear infinite;
 }
 
 .our-team-right {
@@ -6056,8 +6056,8 @@ textarea {
 }
 
 .our-team-card {
-  width: 220px;
-  height: 144px;
+  width: 260px;
+  height: 170px;
   border-radius: 14px;
   overflow: hidden;
   background: #ffffff;
