@@ -14,6 +14,7 @@ import {
   Youtube,
 } from "@/components/common/Icons";
 import { QuickEnquiryCard } from "@/components/common/QuickEnquiryCard";
+import { heroStudentImages } from "@/data/heroStudents";
 import { site } from "@/data/site";
 
 function AtomIcon({ width = 22, height = 22, className = "" }: { width?: number; height?: number; className?: string }) {
@@ -76,22 +77,6 @@ const popularPrograms = [
 
 const youtubeHref =
   site.social.find((s) => s.label === "YouTube")?.href ?? "https://www.youtube.com/";
-
-const heroStudentImages = [
-  "abhijeet.webp", "abhishek-1.webp", "abhishek2.webp", "ambit-1.webp", "ambit.webp",
-  "amulya.webp", "antaryami.webp", "arpita-1.webp", "bighnesar.webp", "chandan.webp",
-  "charan.webp", "deepak.webp", "deepti-2.webp", "devi.webp", "dibya.webp",
-  "durga.webp", "gangadhar.webp", "gopal.webp", "harish.webp", "koel.webp",
-  "laxmipriya.webp", "manas.webp", "monalisha-2.webp", "monalisha.webp", "nishank.webp",
-  "pavan.webp", "payal.webp", "pritikant.webp", "priyanka.webp", "priyaranjan.webp",
-  "puja.webp", "rojaline.webp", "rosan.webp", "sachikant.webp", "sambit-1.webp",
-  "sambit.webp", "sandeep.webp", "sangita.webp", "satayjit.webp", "satya.webp",
-  "satyabira.webp", "seetal.webp", "shurti.webp", "sibasankar.webp", "sikan.webp",
-  "sohil.webp", "soumya.webp", "srilipa.webp", "subhashis.webp", "subhashish.webp",
-  "subhashree.webp", "suchismita.webp", "sujit.webp", "suraj.webp", "surya.webp",
-  "suryakant-1.webp", "suryakanta.webp", "tanmayi.webp", "tapas.webp", "tathgat.webp",
-  "vikas.webp",
-];
 
 const heroStudentRows = [
   { items: heroStudentImages.slice(0, 13), dir: "left" as const, speedClass: "hero-row-slow" },

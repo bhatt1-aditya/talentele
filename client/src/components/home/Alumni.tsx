@@ -4,8 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "@/components/common/Icons";
-import { CompanyLogo } from "@/components/common/CompanyLogo";
-import { verifiedEmployers, verifiedPlacements } from "@/data/placements";
+import { heroStudentImages } from "@/data/heroStudents";
 import { SectionHeading } from "./SectionHeading";
 
 export function Alumni() {
@@ -50,12 +49,11 @@ export function Alumni() {
     return () => cancelAnimationFrame(animId);
   }, []);
 
-  // Display 7 verified alumni profiles tripled for a seamless, glitch-free continuous loop
-  const rawPlacements = verifiedPlacements.slice(0, 7);
-  const displayPlacements = [
-    ...rawPlacements,
-    ...rawPlacements,
-    ...rawPlacements,
+  // Triple all 61 WebP student placement images for a seamless continuous loop
+  const displayAlumniImages = [
+    ...heroStudentImages,
+    ...heroStudentImages,
+    ...heroStudentImages,
   ];
 
   return (
@@ -107,57 +105,29 @@ export function Alumni() {
             ref={rowRef}
             aria-label="Alumni success gallery"
           >
-            {displayPlacements.map((alumnus, idx) => (
-              <Link
-                key={`${alumnus.id}-${idx}`}
-                href="/placement/"
-                className="alumni-profile"
-              >
-                <div className="alumni-avatar-wrapper">
-                  <Image
-                    src={alumnus.photo}
-                    alt={`${alumnus.studentName}, placed at ${alumnus.company}`}
-                    width={136}
-                    height={136}
-                  />
-                  {/* Floating Animated Tooltip */}
-                  <div className="alumni-tooltip" aria-hidden="true">
-                    <strong>{alumnus.studentName}</strong>
-                    <span className="tooltip-role">{alumnus.designation}</span>
-                    <span className="tooltip-company">
-                      {alumnus.companyShort || alumnus.company}
-                    </span>
+            {displayAlumniImages.map((imgName, idx) => {
+              const studentSlug = imgName.replace(/\.webp$/, "");
+              return (
+                <Link
+                  key={`${imgName}-${idx}`}
+                  href={`/placement/?student=${encodeURIComponent(studentSlug)}#outcomes-title`}
+                  className="alumni-profile"
+                >
+                  <div className="alumni-avatar-wrapper">
+                    <Image
+                      src={`/images/hero-students/${imgName}`}
+                      alt={`Talentele placed alumni ${studentSlug}`}
+                      width={196}
+                      height={128}
+                    />
                   </div>
-
-                </div>
-                <span className="alumni-name">
-                  {alumnus.studentName.split(" ")[0]}
-                </span>
-                <span className="alumni-company">
-                  {alumnus.companyShort || alumnus.company}
-                </span>
-              </Link>
-            ))}
+                </Link>
+              );
+            })}
             <Link className="more-alumni" href="/placement/">
               +<small>View All Placements</small>
             </Link>
           </div>
-        </div>
-
-        {/* Real Hiring Company Logos Grid */}
-        <h3 className="company-heading">Top Companies Where Our Students Are Placed</h3>
-
-        <div className="company-grid" aria-label="Hiring company partners">
-          {verifiedEmployers.map((emp) => (
-            <Link
-              key={emp.shortName}
-              href="/placement/"
-              className="company-tile"
-              title={`View alumni placed at ${emp.name}`}
-            >
-              <CompanyLogo name={emp.shortName} />
-            </Link>
-          ))}
         </div>
       </div>
     </section>

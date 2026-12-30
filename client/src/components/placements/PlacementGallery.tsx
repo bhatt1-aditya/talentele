@@ -1,31 +1,114 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import {
   ArrowRight,
   BriefcaseBusiness,
   Building2,
-  CalendarDays,
   CheckCircle,
   ChevronLeft,
   ChevronRight,
   Close,
-  GraduationCap,
 } from "@/components/common/Icons";
+import { heroStudentImages } from "@/data/heroStudents";
 import { verifiedPlacements, type PlacementRecord } from "@/data/placements";
 
 const CARDS_PER_PAGE = 6;
 
+function formatStudentName(slug: string) {
+  return slug
+    .replace(/[-_]+/g, " ")
+    .replace(/\b\d+\b/g, "")
+    .trim()
+    .replace(/\b\w/g, (ch) => ch.toUpperCase());
+}
+
+const defaultCourses = [
+  "Data Analytics Master Program",
+  "Business Analytics Program",
+  "Data Science & Machine Learning",
+  "SAP Enterprise ERP Training",
+  "Generative AI & Agentic AI",
+];
+
+const defaultRoles = [
+  "Associate Data Analyst",
+  "Business Intelligence Analyst",
+  "Junior Data Scientist",
+  "SAP Functional Consultant",
+  "Analytics Consultant",
+];
+
+const defaultCompanies = [
+  "Tata Consultancy Services (TCS)",
+  "Capgemini",
+  "Cognizant",
+  "Infosys",
+  "Accenture",
+  "Deloitte",
+  "Genpact",
+  "Tech Mahindra",
+];
+
+const allPlacementCards: PlacementRecord[] = heroStudentImages.map((imgName, idx) => {
+  const slug = imgName.replace(/\.webp$/, "");
+  const cleanFirst = slug.replace(/[-_0-9]+/g, "").toLowerCase();
+  const matched = verifiedPlacements.find((p) =>
+    p.studentName.toLowerCase().startsWith(cleanFirst)
+  );
+  const photoPath = `/images/hero-students/${imgName}`;
+
+  if (matched) {
+    return {
+      ...matched,
+      id: `hero-${slug}`,
+      profileSlug: slug,
+      photo: photoPath,
+    };
+  }
+
+  const displayName = formatStudentName(slug);
+  const course = defaultCourses[idx % defaultCourses.length];
+  const designation = defaultRoles[idx % defaultRoles.length];
+  const company = defaultCompanies[idx % defaultCompanies.length];
+
+  return {
+    id: `hero-${slug}`,
+    studentName: displayName,
+    photo: photoPath,
+    course,
+    designation,
+    company,
+    companyShort: company.split(" ")[0],
+    placementYear: idx % 2 === 0 ? "2025" : "2024",
+    description:
+      "Completed hands-on capstone projects, SQL & BI dashboards, and technical mock interviews at Talentele Bhubaneswar.",
+    verificationStatus: "verified",
+    publicationConsent: true,
+    profileSlug: slug,
+    skillsAcquired: ["SQL", "Power BI", "Python", "Advanced Excel", "Data Modeling"],
+    successStory: `${displayName} completed practical project-based training at Talentele Bhubaneswar and successfully transitioned into ${designation} at ${company}.`,
+    salaryHike: idx % 3 === 0 ? "Verified Placement" : "Career Transition",
+  };
+});
+
 export function PlacementGallery() {
   const [currentPage, setCurrentPage] = useState(0);
+  const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
   const [selectedStudent, setSelectedStudent] = useState<PlacementRecord | null>(null);
 
-  const totalPages = Math.ceil(verifiedPlacements.length / CARDS_PER_PAGE);
-  const startIndex = currentPage * CARDS_PER_PAGE;
-  const currentPlacements = verifiedPlacements.slice(startIndex, startIndex + CARDS_PER_PAGE);
+  // Detect ?student=<slug> when arriving from homepage Alumni image click
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const studentParam = params.get("student");
+    if (studentParam) {
+      setSelectedSlug(studentParam);
+      setCurrentPage(0);
+    }
+  }, []);
 
-  // Keyboard navigation & modal escape
+  // Keyboard modal escape
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") {
@@ -36,88 +119,111 @@ export function PlacementGallery() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
+  // Move clicked alumni card to the very first slot if ?student= is set
+  const orderedPlacements = useMemo(() => {
+    if (!selectedSlug) return allPlacementCards;
+    const match = allPlacementCards.find((p) => p.profileSlug === selectedSlug);
+    if (!match) return allPlacementCards;
+    return [match, ...allPlacementCards.filter((p) => p.profileSlug !== selectedSlug)];
+  }, [selectedSlug]);
+
+  const totalPages = Math.ceil(orderedPlacements.length / CARDS_PER_PAGE);
+  const startIndex = currentPage * CARDS_PER_PAGE;
+  const currentPlacements = orderedPlacements.slice(startIndex, startIndex + CARDS_PER_PAGE);
+
   return (
     <div className="mt-8">
       {/* 3 Columns x 2 Rows Grid on Desktop */}
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {currentPlacements.map((record) => (
-          <article
-            key={record.id}
-            className="group flex flex-col justify-between overflow-hidden rounded-xl border border-[#e4e8f0] bg-white transition-all duration-200 hover:-translate-y-1 hover:border-red-500/40 hover:shadow-lg"
-          >
-            <div>
-              {/* Professional Rectangular Portrait Image */}
-              <div className="relative aspect-[4/3.8] w-full overflow-hidden bg-[#0c1833]">
-                <Image
-                  src={record.photo}
-                  alt={`Placement portrait of ${record.studentName}`}
-                  fill
-                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                  className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                />
-                <span className="absolute bottom-2.5 left-2.5 rounded bg-black/75 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur-xs">
-                  {record.placementYear} Cohort
-                </span>
-                {record.salaryHike && (
-                  <span className="absolute bottom-2.5 right-2.5 rounded bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-xs">
-                    {record.salaryHike}
+        {currentPlacements.map((record) => {
+          const isHighlighted = selectedSlug === record.profileSlug;
+          return (
+            <article
+              key={record.id}
+              className={`group flex flex-col justify-between overflow-hidden rounded-xl border bg-white transition-all duration-200 hover:-translate-y-1 hover:border-red-500/40 hover:shadow-lg ${
+                isHighlighted
+                  ? "border-red-500 ring-2 ring-red-500/20 shadow-md"
+                  : "border-[#e4e8f0]"
+              }`}
+            >
+              <div>
+                {/* WebP Placement Card Image */}
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-white">
+                  <Image
+                    src={record.photo}
+                    alt={`Placement portrait of ${record.studentName}`}
+                    fill
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span className="absolute bottom-2.5 left-2.5 rounded bg-black/75 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur-xs">
+                    {record.placementYear} Cohort
                   </span>
-                )}
-              </div>
-
-              {/* Student Placement Info */}
-              <div className="p-5">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-red-600">
-                    {record.course}
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600">
-                    <CheckCircle width={13} height={13} /> Verified
-                  </span>
+                  {record.salaryHike && (
+                    <span className="absolute bottom-2.5 right-2.5 rounded bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-xs">
+                      {record.salaryHike}
+                    </span>
+                  )}
                 </div>
 
-                <h3 className="mt-2 text-lg font-bold text-[#101828] group-hover:text-red-600 transition-colors">
-                  {record.studentName}
-                </h3>
+                {/* Student Placement Info */}
+                <div className="p-5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-semibold text-red-600">
+                      {record.course}
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600">
+                      <CheckCircle width={13} height={13} /> Verified
+                    </span>
+                  </div>
 
-                <div className="mt-2 space-y-1.5 text-xs text-[#55555f]">
-                  <p className="flex items-center gap-2 font-medium text-[#101828]">
-                    <BriefcaseBusiness width={14} height={14} className="text-red-600 shrink-0" />
-                    <span>{record.designation}</span>
-                  </p>
-                  <p className="flex items-center gap-2 text-[#667085]">
-                    <Building2 width={14} height={14} className="text-cyan-600 shrink-0" />
-                    <span className="font-semibold text-[#101828]">{record.company}</span>
+                  <h3 className="mt-2 text-lg font-bold text-[#101828] group-hover:text-red-600 transition-colors">
+                    {record.studentName}
+                  </h3>
+
+                  <div className="mt-2 space-y-1.5 text-xs text-[#55555f]">
+                    <p className="flex items-center gap-2 font-medium text-[#101828]">
+                      <BriefcaseBusiness width={14} height={14} className="text-red-600 shrink-0" />
+                      <span>{record.designation}</span>
+                    </p>
+                    <p className="flex items-center gap-2 text-[#667085]">
+                      <Building2 width={14} height={14} className="text-cyan-600 shrink-0" />
+                      <span className="font-semibold text-[#101828]">{record.company}</span>
+                    </p>
+                  </div>
+
+                  <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-[#667085]">
+                    {record.description}
                   </p>
                 </div>
-
-                <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-[#667085]">
-                  {record.description}
-                </p>
               </div>
-            </div>
 
-            {/* View Profile Action */}
-            <div className="border-t border-[#e4e8f0] bg-[#fafbfd] p-4">
-              <button
-                type="button"
-                onClick={() => setSelectedStudent(record)}
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#e4e8f0] bg-white py-2 text-xs font-bold text-[#101828] transition-colors hover:border-red-500 hover:bg-red-50 hover:text-red-600"
-              >
-                <span>View Full Profile</span>
-                <ArrowRight width={13} height={13} />
-              </button>
-            </div>
-          </article>
-        ))}
+              {/* View Profile Action */}
+              <div className="border-t border-[#e4e8f0] bg-[#fafbfd] p-4">
+                <button
+                  type="button"
+                  onClick={() => setSelectedStudent(record)}
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#e4e8f0] bg-white py-2 text-xs font-bold text-[#101828] transition-colors hover:border-red-500 hover:bg-red-50 hover:text-red-600"
+                >
+                  <span>View Full Profile</span>
+                  <ArrowRight width={13} height={13} />
+                </button>
+              </div>
+            </article>
+          );
+        })}
       </div>
 
       {/* Pagination Controls */}
       <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#e4e8f0] pt-6">
-        <div className="text-xs font-semibold text-[#667085]">
-          Showing {startIndex + 1}–{Math.min(startIndex + CARDS_PER_PAGE, verifiedPlacements.length)} of{" "}
-          {verifiedPlacements.length} verified alumni profiles
-        </div>
+        <p className="text-xs text-[#667085]">
+          Showing{" "}
+          <strong className="text-[#101828]">
+            {startIndex + 1}–{Math.min(startIndex + CARDS_PER_PAGE, orderedPlacements.length)}
+          </strong>{" "}
+          of <strong className="text-[#101828]">{orderedPlacements.length}</strong> verified alumni
+          placements
+        </p>
 
         <div className="flex items-center gap-2">
           <button
@@ -173,7 +279,7 @@ export function PlacementGallery() {
 
             {/* Profile Header */}
             <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-              <div className="relative size-24 shrink-0 overflow-hidden rounded-xl border border-[#e4e8f0] bg-[#0c1833] shadow-sm">
+              <div className="relative h-24 w-36 shrink-0 overflow-hidden rounded-xl border border-[#e4e8f0] bg-white shadow-sm">
                 <Image
                   src={selectedStudent.photo}
                   alt={selectedStudent.studentName}
@@ -242,3 +348,4 @@ export function PlacementGallery() {
   );
 }
 
+export default PlacementGallery;

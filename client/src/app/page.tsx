@@ -6,6 +6,7 @@ import { HomeHero } from "@/components/home/HomeHero";
 import { HomePlacements } from "@/components/home/HomePlacements";
 import { HallOfExcellence } from "@/components/home/HallOfExcellence";
 import { HomeTestimonials } from "@/components/home/HomeTestimonials";
+import { OurTeam } from "@/components/home/OurTeam";
 import { GoogleReviews } from "@/components/home/GoogleReviews";
 import { FinalCta } from "@/components/home/FinalCta";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -45,7 +46,10 @@ export default function HomePage() {
       {/* 7. Expert Mentors & Faculty */}
       <HomeTestimonials />
 
-      {/* 7. Google Reviews & Student Testimonials */}
+      {/* 8. Our Team Showcase */}
+      <OurTeam />
+
+      {/* 9. Google Reviews & Student Testimonials */}
       <GoogleReviews />
 
       {/* 8. General FAQs */}
